@@ -31,6 +31,8 @@ modded class VehicleClassName
 
 ### Interior Light is off or position doesn't look right? 
 
+```
 Simply add a memory point named `light_interior` in your Memory-LOD to the position you want.
 By default the "light_interior" memory point will always be preferred. If this Memory point is not present, it will use "dmgZone_roof" ( ToLower() ).
 If both of the above mentioned Memory Points are **not** present, vector "0 1.564 -0.098" will be used which should fit most Vehicles if they aren't a Truck or similar.
+```
