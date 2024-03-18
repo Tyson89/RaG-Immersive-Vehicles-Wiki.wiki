@@ -1,3 +1,31 @@
+# JSON file for Server Owners:
+
+```json
+{
+    "RequireCarJackWheelChange": 1,
+    "PlayerInCarCanBeTargetedByAI": 1,
+    "WheelDamageRoad": 0.002,
+    "WheelDamageOffroad": 0.004,
+    "VehiclesOffroad": {
+        "VehicleList": [
+            "Offroad_02",
+            "OffroadHatchback",
+            "rag_landrover_110_base",
+            "rag_zil_130_base",
+            "mtvr_base",
+            "rag_jeep_willys_base",
+            "rag_hummer_Armored_base",
+            "rag_gaz69",
+            "rag_atv_base"
+        ]
+    }
+}
+```
+
+
+# JSON explanations:
+
+
 ```json
 "RequireCarJackWheelChange": 1,	bool; 0 = false; 1 = true. Enable/Disable the requirement of the Car Jack to change out Tires.
 ```
