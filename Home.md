@@ -44,30 +44,6 @@
 * Savage Snowmobiles
 * Blackouts Scorpion
 
-# JSON file for Server Owners:
-
-```json
-{
-    "RequireCarJackWheelChange": 1,
-    "PlayerInCarCanBeTargetedByAI": 1,
-    "WheelDamageRoad": 0.002,
-    "WheelDamageOffroad": 0.004,
-    "VehiclesOffroad": {
-        "VehicleList": [
-            "Offroad_02",
-            "OffroadHatchback",
-            "rag_landrover_110_base",
-            "rag_zil_130_base",
-            "mtvr_base",
-            "rag_jeep_willys_base",
-            "rag_hummer_Armored_base",
-            "rag_gaz69",
-            "rag_atv_base"
-        ]
-    }
-}
-```
-
 # Immersive Vehicles Showcase Video
 
 [Youtube](https://www.youtube.com/watch?v=CEXnwykb5_4)
