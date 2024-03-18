@@ -4,9 +4,9 @@
 
 * Working Oil fluid
 * Interior light if any Door is open
-* Wheels wear out over time - also depending on surface and speed (rpm)
+* Wheels wear out over time - also depending on surface and speed
 * If any vital attachment (spark plug, glow plug, car battery or truck battery) is damaged or badly damaged, then you might need to try a few times until the engine starts
-* If the engine is in damaged state or worse, it will leak oil fluid
+* If the engine is in damaged state or worse, oil fluid will leak
 * Smoke particles when oil is missing or too low
 * Vehicles will have a random chance to slightly slide when it's raining on offroad surfaces. Offroad Vehicles are not affected, such as Ada or Humvee.
 * Vehicle attachments will fall off when ruined (if not locked with a Lug Wrench)
@@ -21,7 +21,7 @@
 * You can turn on low beam or high beam on all Vehicles now! (Press L = low beams; Hold L = High Beams)
 * Added Engine Oil UI Icon (Driver only) to Display Engine Oil Quantity (Yellow, Red)
 * Added a Hydraulic Car Jack
-* You can only detach Wheels, if the Vehicle is in a liftet state with the Hydraulic Car Jack
+* You can only detach Wheels, if the Vehicle is in a liftet state with the Hydraulic Car Jack (if enabled in json file)
 * Wheels have a possibility to fall off, if not locked with a Lug Wrench
 * Engine has a possibility to randomly stop if damaged state or worse
 * Increased the Engine Sound range from 50 to 200 meter (Vanilla Cars only)
