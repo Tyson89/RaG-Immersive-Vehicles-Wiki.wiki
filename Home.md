@@ -34,6 +34,16 @@
 * Any Window of the Car is ruined
 * Trunk does count as Car Door, because depending on the Vehicle type, it would realistically let air inside if open or missing.
 
+# Directly supported Mods:
+
+* RaG_Vehicle_Pack
+* Red Falcon Helicopters and Boats
+* DayZ Bicycles
+* Expansion Vehicles, Helicopters and Boats
+* Raft
+* Savage Snowmobiles
+* Blackouts Scorpion
+
 # JSON file for Server Owners:
 
 ```json
