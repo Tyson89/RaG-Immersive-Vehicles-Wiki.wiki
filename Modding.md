@@ -3,11 +3,14 @@
 > RaG Immersive Vehicles is made in a way to be universally compatible.
 > However, certain things need to be modded in order to be 100% functional.
 
+You can use #define RAG_IMMERSIVE_VEHICLES to not make your Mod dependend on RaG Immersive Vehicles.
+
 ## Here are a few examples on what you can do to make your custom or public Vehicles compatible:
 
 ### Don't want wheels to fall off?
 
 ```c
+#ifdef RAG_IMMERSIVE_VEHICLES
 modded class VehicleClassName
 {
 	override bool IsWheelException()
@@ -15,11 +18,13 @@ modded class VehicleClassName
 		return true;
 	}
 };
+#endif
 ```
 
 ### Don't want Interior Heating to be available for players on specific Vehicles (ATV's or other open Vehicles for example)
 
 ```c
+#ifdef RAG_IMMERSIVE_VEHICLES
 modded class VehicleClassName
 {
 	override bool IsHeatingException()
@@ -27,6 +32,7 @@ modded class VehicleClassName
 		return true;
 	}
 };
+#endif
 ```
 
 ### Interior Light is off or position doesn't look right? 
