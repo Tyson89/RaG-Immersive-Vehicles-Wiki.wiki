@@ -25,3 +25,27 @@
 * Wheels have a possibility to fall off, if not locked with a Lug Wrench
 * Engine has a possibility to randomly stop if damaged state or worse
 * Increased the Engine Sound range from 50 to 200 meter (Vanilla Cars only)
+
+# JSON file for Server Owners:
+
+```json
+{
+    "RequireCarJackWheelChange": 1,
+    "PlayerInCarCanBeTargetedByAI": 1,
+    "WheelDamageRoad": 0.002,
+    "WheelDamageOffroad": 0.004,
+    "VehiclesOffroad": {
+        "VehicleList": [
+            "Offroad_02",
+            "OffroadHatchback",
+            "rag_landrover_110_base",
+            "rag_zil_130_base",
+            "mtvr_base",
+            "rag_jeep_willys_base",
+            "rag_hummer_Armored_base",
+            "rag_gaz69",
+            "rag_atv_base"
+        ]
+    }
+}
+```
