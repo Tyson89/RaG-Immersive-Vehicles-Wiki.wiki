@@ -43,5 +43,5 @@
 ```
 
 ```json
-"VehicleList", array; Vehicle types which are considered as Offroad Vehicles. Humvee, ADA or Landrovers for example. Non-Offroad Vehicles will randomly loose traction when driving offroad while its rain intensity is atleat 50% or more.
+"VehicleList": array; Vehicle types which are considered as Offroad Vehicles. Humvee, ADA or Landrovers for example. Non-Offroad Vehicles will randomly loose traction when driving offroad while its rain intensity is atleat 50% or more.
 ```
