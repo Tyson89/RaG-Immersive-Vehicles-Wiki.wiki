@@ -26,6 +26,14 @@
 * Engine has a possibility to randomly stop if damaged state or worse
 * Increased the Engine Sound range from 50 to 200 meter (Vanilla Cars only)
 
+# Vehicles will not heat players if:
+
+* Car Door is open or missing
+* Hood does not count
+* Any Window of a Car Door is ruined
+* Any Window of the Car is ruined
+* Trunk does count as Car Door, because depending on the Vehicle type, it would realistically let air inside if open or missing.
+
 # JSON file for Server Owners:
 
 ```json
