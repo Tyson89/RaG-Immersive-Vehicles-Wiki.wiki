@@ -45,6 +45,6 @@ modded class VehicleClassName
 
 * Make sure to NOT override `oilCapacity` in class CarScript. Vanilla default is `4` and got changed quite a few times over the last years. Some Mods override CarScript and add all entries again, causing issues, because it will override the value added by RaG Immersive Vehicles again. General advice is: Only override what you want to change. The correct entry should be `oilCapacity=1;`
 
-* Oil refill selection is `"Engine"`. This selection is a required Vanilla selection which all Vehicles should have. If you encounter issues refilling Oil, it means the Vehicle does not have that selection in its View and Fire Geometry. In this case, the it needs to be added.
+* Oil refill selection is `"Engine"`. This selection is a required Vanilla selection which all Vehicles should have. If you encounter issues refilling Oil, it means the Vehicle does not have that selection in its View and Fire Geometry. In this case, it needs to be added.
 
 * Car Fan sound position sounds off. Make sure the Vehicle has a Memory Point called `"dmgZone_windowFront"`. This Memory point is a required Vanilla memory point to localize Damage Zones. If this Memory point is not present, vector `GetPosition()` which is `0 0 0` will be used.
