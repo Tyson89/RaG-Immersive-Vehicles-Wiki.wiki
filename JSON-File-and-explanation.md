@@ -52,6 +52,10 @@
 }
 ```
 
+## NOTE:
+
+You don't need to add every single Vehicle Classname into the arrays. It's enough to add the Base class of a Vehicle.
+
 
 # JSON explanations:
 
@@ -65,6 +69,10 @@
 ```
 
 ```json
+"EnableSlidingForNonOffroadCars": 1, bool; 0 = false; 1 = true. If enabled, Vehicles which are **not** inside the _VehiclesOffroad:: VehicleList_ will slightly slide sometimes when it's raining ingame while driving offroad.
+```
+
+```json
 "WheelDamageRoad": 0.002, float; How much percentage of the Wheel Health should get applied when driving on Paved roads. Info: This is not the actual consistent damage a wheel will receive. The actual damage applied will vary off of this value as it will depend on how fast a Vehicle will drive and other factors.
 ```
 
@@ -73,5 +81,13 @@
 ```
 
 ```json
-"VehicleList": array; Vehicle types which are considered as Offroad Vehicles. Humvee, ADA or Landrovers for example. Non-Offroad Vehicles will randomly loose traction when driving offroad while its rain intensity is atleat 50% or more.
+"VehiclesOffroad:: VehicleList": array; Vehicle types which are considered as Offroad Vehicles. Humvee, ADA or Landrovers for example. Non-Offroad Vehicles will randomly loose traction when driving offroad while its rain intensity is atleat 50% or more.
+```
+
+```json
+"WheelException:: VehicleList": array; Should Wheels fall off if Vehicle is not in this array + not secured by a Lug Wrench? (For boats, helicopters, bikes etc)
+```
+
+```json
+"HeatingException:: VehicleList": array; Should Interior Player Heating be allowed if Vehicles is not in this array? (For ATV's, Boats, or any kind of Vehicles with no doors or open Cabins)
 ```
