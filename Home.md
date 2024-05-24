@@ -25,6 +25,7 @@
 * Wheels have a possibility to fall off, if not locked with a Lug Wrench
 * Engine has a possibility to randomly stop if damaged state or worse
 * Increased the Engine Sound range from 50 to 200 meter (Vanilla Cars only)
+* Admins can lock all attached Wheels with 1 single click (VPP & COT supported)
 
 # Vehicles will not heat players if:
 
@@ -33,16 +34,6 @@
 * Any Window of a Car Door is ruined
 * Any Window of the Car is ruined
 * Trunk does count as Car Door, because depending on the Vehicle type, it would realistically let air inside if open or missing.
-
-# Directly supported Mods:
-
-* RaG_Vehicle_Pack
-* Red Falcon Helicopters and Boats
-* DayZ Bicycles
-* Expansion Vehicles, Helicopters and Boats
-* Raft
-* Savage Snowmobiles
-* Blackouts Scorpion
 
 # Immersive Vehicles Showcase Video
 
