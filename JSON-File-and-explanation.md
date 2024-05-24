@@ -89,5 +89,5 @@ You don't need to add every single Vehicle Classname into the arrays. It's enoug
 ```
 
 ```json
-"HeatingException:: VehicleList": array; Should Interior Player Heating be allowed if Vehicles is not in this array? (For ATV's, Boats, or any kind of Vehicles with no doors or open Cabins)
+"HeatingException:: VehicleList": array; Should Interior Player Heating be allowed if Vehicle is not in this array? (For ATV's, Boats, or any kind of Vehicles with no doors or open Cabins)
 ```
