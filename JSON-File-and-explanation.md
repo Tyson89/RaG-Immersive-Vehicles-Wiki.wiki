@@ -65,7 +65,7 @@ You don't need to add every single Vehicle Classname into the arrays. It's enoug
 
 ```json
 "version": json file version check. Do not change.
-
+```
 
 ```json
 "RequireCarJackWheelChange": 1,	bool; 0 = false; 1 = true. Enable/Disable the requirement of the Car Jack to change out Tires.
