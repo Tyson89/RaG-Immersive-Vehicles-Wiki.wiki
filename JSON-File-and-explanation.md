@@ -64,6 +64,10 @@ You don't need to add every single Vehicle Classname into the arrays. It's enoug
 
 
 ```json
+"version": json file version check. Do not change.
+
+
+```json
 "RequireCarJackWheelChange": 1,	bool; 0 = false; 1 = true. Enable/Disable the requirement of the Car Jack to change out Tires.
 ```
 
@@ -73,6 +77,14 @@ You don't need to add every single Vehicle Classname into the arrays. It's enoug
 
 ```json
 "EnableSlidingForNonOffroadCars": 1, bool; 0 = false; 1 = true. If enabled, Vehicles which are **not** inside the _VehiclesOffroad:: VehicleList_ will slightly slide sometimes when it's raining ingame while driving offroad.
+```
+
+```json
+"EnableAnimalDamageOnContact": 1, bool; 0 = false; 1 = true. If enabled, Vehicles will receive damage when a player overruns Animals. Bears and Cows can damage a Vehicle seriously.
+```
+
+```json
+"EnableInfectedDamageOnContact": 1, bool; 0 = false; 1 = true. If enabled, Vehicles will receive damage when a player overruns Infected.
 ```
 
 ```json
