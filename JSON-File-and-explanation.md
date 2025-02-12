@@ -57,7 +57,7 @@
 
 ## NOTE:
 
-You don't need to add every single Vehicle Classname into the arrays. It's enough to add the Base class of a Vehicle.
+You don't need to add every single Vehicle Classname into the arrays. It's enough to add the Base class of a Vehicle (if known).
 
 
 # JSON explanations:
