@@ -6,6 +6,7 @@
 * Interior light if any Door is open
 * Wheels wear out over time - also depending on surface and speed
 * If any vital attachment (spark plug, glow plug, car battery or truck battery) is damaged or badly damaged, then you might need to try a few times until the engine starts
+* Animals (and Infected) can damage Vehicles (if activated in json file).
 * If the engine is in damaged state or worse, oil fluid will leak
 * Smoke particles when oil is missing or too low
 * Vehicles will have a random chance to slightly slide when it's raining on offroad surfaces. Offroad Vehicles are not affected, such as Ada or Humvee.
