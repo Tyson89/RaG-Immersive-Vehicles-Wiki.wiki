@@ -8,8 +8,8 @@
     "EnableSlidingForNonOffroadCars": 1,
     "EnableAnimalDamageOnContact": 1,
     "EnableInfectedDamageOnContact": 1,
-    "WheelDamageRoad": 0.0020000000949949028,
-    "WheelDamageOffroad": 0.004000000189989805,
+    "WheelDamageRoad": 0.002,
+    "WheelDamageOffroad": 0.004,
     "VehiclesOffroad": {
         "VehicleList": [
             "Offroad_02",
