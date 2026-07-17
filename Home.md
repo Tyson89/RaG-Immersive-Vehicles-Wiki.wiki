@@ -5,6 +5,7 @@ RaG Immersive Vehicles adds maintenance, damage, handling, lighting, heating, an
 ## Start here
 
 - [Server configuration](JSON-File-and-explanation) — complete JSON example and setting reference.
+- [RaG Core configuration](https://github.com/Tyson89/RaG_Core_Wiki/wiki/Server-Configuration) — shared dependency and logging settings.
 - [Vehicle-modding guide](Modding) — compatibility requirements for vehicle creators.
 - [Showcase video](https://www.youtube.com/watch?v=CEXnwykb5_4)
 
