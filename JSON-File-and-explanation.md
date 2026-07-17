@@ -1,86 +1,99 @@
 # Server Configuration
 
-The mod generates a JSON configuration for server owners. Boolean settings use `0` for disabled and `1` for enabled.
+RaG Immersive Vehicles generates its configuration under the server profile at:
+
+```text
+RaG_Core/Configs/RaG_Immersive_Vehicles/RaG_Immersive_Vehicles.json
+```
+
+Boolean settings use `0` for disabled and `1` for enabled. The example below is the supplied live server file and matches the analyzed version 1 source defaults.
 
 > [!IMPORTANT]
-> Back up your working configuration before editing it. Keep `version` unchanged, validate the JSON after every edit, and restart the server to load the new values.
+> Stop the server and back up the file before editing. Keep `Version` unchanged, preserve exact key names, validate the JSON, and then restart the server.
 
-## Complete example
+## Supplied configuration
 
 ```json
 {
-    "version": 1.0,
+    "Version": 1,
     "RequireCarJackWheelChange": 1,
     "PlayerInCarCanBeTargetedByAI": 1,
     "EnableSlidingForNonOffroadCars": 1,
     "EnableAnimalDamageOnContact": 1,
     "EnableInfectedDamageOnContact": 1,
-    "WheelDamageRoad": 0.002,
-    "WheelDamageOffroad": 0.004,
-    "VehiclesOffroad": {
-        "VehicleList": [
-            "Offroad_02",
-            "OffroadHatchback",
-            "rag_landrover_110_base",
-            "rag_zil_130_base",
-            "mtvr_base",
-            "rag_jeep_willys_base",
-            "rag_hummer_Armored_base",
-            "rag_gaz69",
-            "rag_atv_base",
-            "Bicycle_Base",
-            "Expansion_Landrover_Base",
-            "Snowmobile_Base",
-            "Techs_ATV_base",
-            "Techs_Hilux_base"
-        ]
-    },
-    "WheelException": {
-        "VehicleList": [
-            "vg7_scorpion",
-            "Snowmobile_Base",
-            "ExpansionHelicopterScript",
-            "Raft",
-            "RFFSHeli_base",
-            "RFMosquito_mod",
-            "Bicycle_Base"
-        ]
-    },
-    "HeatingException": {
-        "VehicleList": [
-            "rag_jeep_willys_base",
-            "rag_gaz69",
-            "rag_derby_car_base",
-            "rag_baja_base",
-            "rag_atv_base",
-            "vg7_scorpion",
-            "Snowmobile_Base",
-            "Raft",
-            "Bicycle_Base"
-        ]
-    }
+    "WheelDamageRoad": 0.0020000000949949028,
+    "WheelDamageOffroad": 0.004000000189989805,
+    "OffroadVehicles": [
+        "Offroad_02",
+        "OffroadHatchback",
+        "rag_landrover_110_base",
+        "rag_zil_130_base",
+        "mtvr_base",
+        "rag_jeep_willys_base",
+        "rag_hummer_Armored_base",
+        "rag_gaz69",
+        "rag_atv_base",
+        "Bicycle_Base",
+        "Expansion_Landrover_Base",
+        "Snowmobile_Base",
+        "Techs_ATV_base",
+        "Techs_Hilux_base"
+    ],
+    "WheelException": [
+        "vg7_scorpion",
+        "Snowmobile_Base",
+        "ExpansionHelicopterScript",
+        "Raft",
+        "RFFSHeli_base",
+        "RFMosquito_mod",
+        "Bicycle_Base"
+    ],
+    "HeatingException": [
+        "rag_jeep_willys_base",
+        "rag_gaz69",
+        "rag_derby_car_base",
+        "rag_baja_base",
+        "rag_atv_base",
+        "vg7_scorpion",
+        "Snowmobile_Base",
+        "Raft",
+        "Bicycle_Base"
+    ]
 }
 ```
 
+The long wheel-damage decimals are normal serialized 32-bit float values. They represent source defaults of `0.002` and `0.004`.
+
 ## General settings
 
-| Setting | Type | Default | Description |
-| --- | --- | ---: | --- |
-| `version` | Number | `1.0` | Configuration-version check. Do not change it. |
-| `RequireCarJackWheelChange` | Boolean | `1` | Requires the hydraulic car jack before tires can be removed or changed. |
-| `PlayerInCarCanBeTargetedByAI` | Boolean | `1` | Allows infected and animals to hit an occupant when that occupant's door is open or missing. |
-| `EnableSlidingForNonOffroadCars` | Boolean | `1` | Allows non-off-road vehicles to briefly lose traction on off-road surfaces when rain intensity reaches at least 50%. |
-| `EnableAnimalDamageOnContact` | Boolean | `1` | Applies vehicle damage after collisions with animals. Large animals, including bears and cows, can cause serious damage. |
-| `EnableInfectedDamageOnContact` | Boolean | `1` | Applies vehicle damage after collisions with infected. |
-| `WheelDamageRoad` | Float | `0.002` | Base wheel-wear value for paved roads. Actual wear also depends on speed and other factors. |
-| `WheelDamageOffroad` | Float | `0.004` | Base wheel-wear value for off-road surfaces. Actual wear also depends on speed and other factors. |
+| Setting | Supplied | Behavior |
+| --- | ---: | --- |
+| `Version` | `1` | Configuration schema version. Do not edit it. |
+| `RequireCarJackWheelChange` | `1` | Requires a raised RaG jack before an unlocked, non-spare wheel can be released from a supported vehicle. Wheel exceptions use inherited behavior. |
+| `PlayerInCarCanBeTargetedByAI` | `1` | Enables the custom targeting path for occupants whose seat door is not closed, including explicit infected attack handling. |
+| `EnableSlidingForNonOffroadCars` | `1` | Enables random traction impulses on diggable surfaces when rain is at least 0.50 and the vehicle is not in `OffroadVehicles`. |
+| `EnableAnimalDamageOnContact` | `1` | Allows animal impacts at 6 km/h or faster to damage the vehicle. Bears and cows use the heavy-animal damage cap. |
+| `EnableInfectedDamageOnContact` | `1` | Allows infected impacts at 6 km/h or faster to damage the vehicle. |
+| `WheelDamageRoad` | `0.0020000000949949028` | Road-surface multiplier used by the two-second RPM-based wheel-wear calculation. |
+| `WheelDamageOffroad` | `0.004000000189989805` | Diggable/off-road surface multiplier used by the same wheel-wear calculation. |
 
-## Vehicle lists
+## Class lists
 
-| List | Purpose |
+Each array contains base class names. Matching uses `IsKindOf`, so derived vehicle classes inherit the listed behavior.
+
+| Array | Purpose |
 | --- | --- |
-| `VehiclesOffroad.VehicleList` | Classes treated as off-road vehicles. These vehicles are excluded from the wet off-road sliding behavior. |
-| `WheelException.VehicleList` | Classes excluded from normal wheel fall-off handling. Use this for boats, helicopters, bicycles, and other vehicles that need special handling. |
-| `HeatingException.VehicleList` | Classes excluded from interior player heating, such as open-cabin vehicles, ATVs, boats, and bicycles. |
+| `OffroadVehicles` | Excludes matching classes from the wet off-road sliding impulse. It does not disable wheel wear. |
+| `WheelException` | Excludes matching classes from custom wheel wear, random wheel fall-off, jack/removal restrictions, and the mod's 100-second damaged-engine stall check. Use it for boats, helicopters, bicycles, snowmobiles, and unusual wheel systems. |
+| `HeatingException` | Removes the heating action from matching classes. Use it for open cabins, ATVs, boats, bicycles, and vehicles that should not provide enclosed-cabin heat. |
 
-You normally only need to add a vehicle's base class to a list. Derived vehicle classes inherit the behavior when the base class is known.
+## List migration behavior
+
+The configuration loader ensures each array exists, then inserts every missing built-in default. It saves the file if it added anything. Consequences:
+
+- you can safely add third-party base classes;
+- removing a shipped default is not persistent because it will be restored on the next load;
+- spelling and capitalization must match the DayZ class name;
+- duplicate inheritance entries are unnecessary.
+
+The old wiki used nested objects such as `VehiclesOffroad.VehicleList`. That shape does not match the current source. Use the direct arrays shown above.

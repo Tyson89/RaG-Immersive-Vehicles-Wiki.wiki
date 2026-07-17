@@ -1,8 +1,8 @@
 # Vehicle-Modding Guide
 
-RaG Immersive Vehicles is designed for broad compatibility, but a vehicle needs the expected selections, memory points, and configuration values for every feature to work correctly.
+RaG Immersive Vehicles applies most behavior by modding `CarScript`, so derived vehicles receive it automatically. Full compatibility still depends on standard damage zones, attachment slots, memory points, batteries, wheels, and capacity values.
 
-Use the following preprocessor definition when you need conditional compatibility without making your mod depend directly on RaG Immersive Vehicles:
+The mod publishes this preprocessor definition for optional compile-time compatibility:
 
 ```c
 #define RAG_IMMERSIVE_VEHICLES
@@ -10,39 +10,53 @@ Use the following preprocessor definition when you need conditional compatibilit
 
 ## Compatibility checklist
 
-| Feature | Vehicle requirement | Fallback behavior |
+| Feature | Vehicle requirement | Fallback / failure behavior |
 | --- | --- | --- |
-| Interior light | Add a `light_interior` point to the Memory LOD. | Uses `dmgZone_roof`; if that is also missing, uses position `0 1.564 -0.098`. |
-| Oil refill | Add the `Engine` selection to the View Geometry and Fire Geometry. | Oil cannot be refilled when the selection is missing. |
-| Interior-fan sound | Provide the vanilla `dmgZone_windowFront` memory point. | Uses `GetPosition()` (`0 0 0`), which can place the sound incorrectly. |
-| Oil capacity | Do not unintentionally override the inherited `CarScript` value. | An incorrect override can require far too many oil bottles. |
+| Engine oil capacity | Effective `oilCapacity = 4;` | The dipstick reports **OIL LEVEL ERROR** when capacity is not 4000 ml. |
+| Oil refill and dipstick | A View Geometry component that resolves to damage zone `Engine`; retain a valid Engine damage zone. | The interaction does not appear when the component cannot resolve to `Engine`. |
+| Oil smoke | Memory point `ptcEnginePos`. | Smoke falls back to the vehicle origin. |
+| Interior light | Memory point `light_interior`. | Tries `dmgZone_roof` plus `0 0 0.300`, then `0 1.564 -0.098`. |
+| Interior-fan sound | Memory point `dmgZone_windowFront`. | Uses the vehicle's world position and can sound misplaced. |
+| Heating integrity | Standard window damage-zone names and attachment slot names containing door/trunk/hatch. | Nonstandard names may bypass exposure checks; slots containing hood are ignored. |
+| Seat protection / AI | Working `GetDoorInvSlotNameFromSeatPos()` and `GetCarDoorsState()` mapping. | A nonstandard seat-door map can make targeting inaccurate. |
+| Wheel wear and loss | Wheels inherit `CarWheel`; installed slots are listed in `attachments[]`; spare slot names contain `spare`. | Nonstandard wheel types or slots may be skipped. |
+| Electrical features | Standard Car Battery or Truck Battery vital-part configuration. | High beam and interior light require usable electrical power. |
 
-## Interior-light position
+## Correct oil capacity
 
-Add a memory point named `light_interior` to the desired position in the vehicle's Memory LOD. The lookup order is:
-
-1. `light_interior`
-2. `dmgZone_roof`
-3. Fallback vector `0 1.564 -0.098`
-
-The fallback vector suits many cars but may be wrong for trucks or unusually shaped vehicles.
-
-## Oil capacity
-
-Avoid copying every `CarScript` property into a derived class. Override only the values your vehicle actually changes; otherwise, the derived class can overwrite values supplied by RaG Immersive Vehicles.
-
-If a vehicle requires too many oil bottles, verify that its effective configuration uses:
+The current action code converts the configured capacity to milliliters and explicitly compares it with `4000`. Use:
 
 ```c
-oilCapacity = 1;
+class CarScript;
+class MyVehicle_Base: CarScript
+{
+    oilCapacity = 4;
+};
 ```
 
-Vanilla has historically used `4`, and some vehicle mods repeat that value in their own `CarScript` configuration.
+Do not use `oilCapacity = 1;` for this version. That older wiki recommendation contradicts the current dipstick and 4-liter oil-container implementation.
 
-## Oil-refill selection
+## Engine interaction zone
 
-Oil refill uses the vanilla `Engine` selection. The selection must exist in both the vehicle's View Geometry and Fire Geometry. A vehicle without it cannot be refilled with oil.
+Oil actions inspect the aimed View Geometry component and ask DayZ's damage system to resolve it to `Engine`. Provide an Engine selection/component in the appropriate geometry and a normal Engine damage zone in the vehicle config.
 
-## Interior-fan sound position
+## Memory points
 
-The fan sound uses the vanilla `dmgZone_windowFront` memory point. If the point is absent, the sound falls back to `GetPosition()` (`0 0 0`) and may appear to come from the wrong location.
+Recommended model-space memory points:
+
+- `ptcEnginePos` - low-oil smoke origin;
+- `light_interior` - cabin point-light origin;
+- `dmgZone_windowFront` - interior-fan sound origin;
+- standard left/right headlight and target points inherited by `CarScript`.
+
+If `light_interior` is unavailable, `dmgZone_roof` should be positioned so that adding 0.3 meters vertically places the light inside the cabin.
+
+## Configuration lists
+
+Add the vehicle's stable base class to the relevant direct array:
+
+- `OffroadVehicles` for vehicles that should not receive wet off-road sliding impulses;
+- `WheelException` for helicopters, boats, bikes, tracked vehicles, or custom wheel systems;
+- `HeatingException` for open cabins and vehicles that should not provide heat.
+
+Matching uses `IsKindOf`, so one base-class entry covers its derived variants. Built-in defaults are reinserted when missing, making the lists additive.
