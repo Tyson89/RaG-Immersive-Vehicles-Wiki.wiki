@@ -1,5 +1,3 @@
-![](https://i.postimg.cc/zBDLvgKY/Immersive-Vehicles-Main-Title.png)
-
 # Features
 
 * Working Oil fluid
