@@ -1,39 +1,56 @@
-# Features
+# RaG Immersive Vehicles
 
-* Working Oil fluid
-* Interior light if any Door is open
-* Wheels wear out over time - also depending on surface and speed
-* If any vital attachment (spark plug, glow plug, car battery or truck battery) is damaged or badly damaged, then you might need to try a few times until the engine starts
-* Animals (and Infected) can damage Vehicles (if activated in json file).
-* If the engine is in damaged state or worse, oil fluid will leak
-* Smoke particles when oil is missing or too low
-* Vehicles will have a random chance to slightly slide when it's raining on offroad surfaces. Offroad Vehicles are not affected, such as Ada or Humvee.
-* Vehicle attachments will fall off when ruined (if not locked with a Lug Wrench)
-* Wheels will not fall off when ruined. This was made, because it's currently not possible to mod class CarWheel to make exceptions if wheel is locked or not.
-* Lowered heating players in Vanilla Vehicles to max 25 degrees (was 30)
-* Lowered Battery Energy consumption on Vehicle start to 8 (Default 15)
-* Lowered Battery charging when Engine running
-* Infected and animals will attack passengers now inside vehicles, if the respective door is open or missing
-* You can turn heating on/off inside Vehicles (Driver and CoDriver only!)
-* Custom heating fan interior sound
-* Fixed Vanilla sounds when Engine is missing certain Attachments such as Spark Plug or Battery or empty Fuel Tank
-* You can turn on low beam or high beam on all Vehicles now! (Press L = low beams; Hold L = High Beams)
-* Added Engine Oil UI Icon (Driver only) to Display Engine Oil Quantity (Yellow, Red)
-* Added a Hydraulic Car Jack
-* You can only detach Wheels, if the Vehicle is in a liftet state with the Hydraulic Car Jack (if enabled in json file)
-* Wheels have a possibility to fall off, if not locked with a Lug Wrench
-* Engine has a possibility to randomly stop if damaged state or worse
-* Increased the Engine Sound range from 50 to 200 meter (Vanilla Cars only)
-* Admins can lock all attached Wheels with 1 single click (VPP & COT supported)
+RaG Immersive Vehicles adds maintenance, damage, handling, lighting, heating, and passenger-survival mechanics to vanilla and compatible modded DayZ vehicles.
 
-# Vehicles will not heat players if:
+## Start here
 
-* Car Door is open or missing
-* Hood does not count
-* Any Window of a Car Door is ruined
-* Any Window of the Car is ruined
-* Trunk does count as Car Door, because depending on the Vehicle type, it would realistically let air inside if open or missing.
+- [Server configuration](JSON-File-and-explanation) — complete JSON example and setting reference.
+- [Vehicle-modding guide](Modding) — compatibility requirements for vehicle creators.
+- [Showcase video](https://www.youtube.com/watch?v=CEXnwykb5_4)
 
-# Immersive Vehicles Showcase Video
+## Maintenance and vehicle condition
 
-[Youtube](https://www.youtube.com/watch?v=CEXnwykb5_4)
+- Functional engine-oil system with an oil-level UI indicator for the driver.
+- Oil leaks and smoke effects when the engine is damaged or oil is too low.
+- Damaged vital attachments can make the engine require multiple start attempts.
+- A damaged engine can stop unexpectedly.
+- Wheels wear according to speed and driving surface.
+- A hydraulic car jack can be required before wheels can be removed.
+- Unsecured wheels can fall off; use a lug wrench to secure them.
+- Ruined vehicle attachments fall off when applicable. Ruined wheels remain attached.
+- Admins using VPP Admin Tools or Community Online Tools can lock all attached wheels at once.
+
+## Driving and collision behavior
+
+- Non-off-road vehicles can briefly lose traction on off-road surfaces when rain intensity reaches at least 50%.
+- Infected and animals can damage vehicles on impact when enabled.
+- Bears and cows can cause serious vehicle damage.
+- Vanilla engine-sound range is increased from 50 to 200 meters.
+- Vanilla sound behavior is corrected when required engine attachments or fuel are missing.
+
+## Lights, heating, and passengers
+
+- Interior lights react to open doors.
+- Drivers and front passengers can switch vehicle heating on or off.
+- The maximum vanilla-vehicle player-heating temperature is reduced from 30°C to 25°C.
+- Vehicle heating uses a custom interior-fan sound.
+- Infected and animals can attack occupants through an open or missing door when enabled.
+- All supported vehicles provide low and high beams:
+  - Press **L** for low beams.
+  - Hold **L** for high beams.
+
+### When heating is disabled
+
+A vehicle does not heat its occupants when:
+
+- A relevant door is open or missing.
+- A door window is ruined.
+- Another vehicle window is ruined.
+- The trunk is open or missing on a vehicle where it exposes the passenger compartment.
+
+The hood does not count as a passenger-compartment door.
+
+## Other changes
+
+- Vehicle batteries consume **8 energy** when starting instead of the vanilla value of **15**.
+- Battery charging while the engine is running is reduced.

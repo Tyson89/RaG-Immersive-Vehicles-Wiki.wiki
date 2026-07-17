@@ -1,29 +1,48 @@
-# Modding
+# Vehicle-Modding Guide
 
-> RaG Immersive Vehicles is made in a way to be universally compatible.
-> However, certain things need to be modded in order to be 100% functional.
+RaG Immersive Vehicles is designed for broad compatibility, but a vehicle needs the expected selections, memory points, and configuration values for every feature to work correctly.
 
-You can use the #define RAG_IMMERSIVE_VEHICLES to not make your Mod dependend on RaG Immersive Vehicles.
+Use the following preprocessor definition when you need conditional compatibility without making your mod depend directly on RaG Immersive Vehicles:
 
-## Here are a few examples on what you can do to make your custom or public Vehicles compatible:
+```c
+#define RAG_IMMERSIVE_VEHICLES
+```
 
+## Compatibility checklist
 
-# Additional Informations and Troubleshooting:
+| Feature | Vehicle requirement | Fallback behavior |
+| --- | --- | --- |
+| Interior light | Add a `light_interior` point to the Memory LOD. | Uses `dmgZone_roof`; if that is also missing, uses position `0 1.564 -0.098`. |
+| Oil refill | Add the `Engine` selection to the View Geometry and Fire Geometry. | Oil cannot be refilled when the selection is missing. |
+| Interior-fan sound | Provide the vanilla `dmgZone_windowFront` memory point. | Uses `GetPosition()` (`0 0 0`), which can place the sound incorrectly. |
+| Oil capacity | Do not unintentionally override the inherited `CarScript` value. | An incorrect override can require far too many oil bottles. |
 
-### Interior Light is off or position doesn't look right? 
+## Interior-light position
 
-> Simply add a memory point named `light_interior` in your Memory-LOD to the position you want.
-> By default the "light_interior" memory point will always be preferred. If this Memory point is not present, it will use `dmgZone_roof`.
-> If both of the above mentioned Memory Points are **not** present, vector `"0 1.564 -0.098"` will be used which should fit most Vehicles if they aren't a Truck or similar.
+Add a memory point named `light_interior` to the desired position in the vehicle's Memory LOD. The lookup order is:
 
-### Why do i need so many Oil Bottles to refill?
+1. `light_interior`
+2. `dmgZone_roof`
+3. Fallback vector `0 1.564 -0.098`
 
-> Make sure to NOT override `oilCapacity` in class CarScript. Vanilla default is `4` and got changed quite a few times over the last years. Some Mods override CarScript and add all entries again, causing issues, because it will override the value added by RaG Immersive Vehicles again. General advice is: Only override what you want to change. The correct entry should be `oilCapacity=1;`
+The fallback vector suits many cars but may be wrong for trucks or unusually shaped vehicles.
 
-### Why can't i refill Oil?
+## Oil capacity
 
-> Oil refill selection is `"Engine"`. This selection is a required Vanilla selection which all Vehicles should have. If you encounter issues refilling Oil, it means the Vehicle does not have that selection in its View and Fire Geometry. In this case, it needs to be added.
+Avoid copying every `CarScript` property into a derived class. Override only the values your vehicle actually changes; otherwise, the derived class can overwrite values supplied by RaG Immersive Vehicles.
 
-### Car Fan sound position sounds off
+If a vehicle requires too many oil bottles, verify that its effective configuration uses:
 
-> Make sure the Vehicle has a Memory Point called `"dmgZone_windowFront"`. This Memory point is a required Vanilla memory point to localize Damage Zones. If this Memory point is not present, vector `GetPosition()` which is `0 0 0` will be used.
+```c
+oilCapacity = 1;
+```
+
+Vanilla has historically used `4`, and some vehicle mods repeat that value in their own `CarScript` configuration.
+
+## Oil-refill selection
+
+Oil refill uses the vanilla `Engine` selection. The selection must exist in both the vehicle's View Geometry and Fire Geometry. A vehicle without it cannot be refilled with oil.
+
+## Interior-fan sound position
+
+The fan sound uses the vanilla `dmgZone_windowFront` memory point. If the point is absent, the sound falls back to `GetPosition()` (`0 0 0`) and may appear to come from the wrong location.

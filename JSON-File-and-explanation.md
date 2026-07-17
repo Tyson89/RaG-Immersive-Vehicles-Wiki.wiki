@@ -1,4 +1,11 @@
-# JSON file for Server Owners:
+# Server Configuration
+
+The mod generates a JSON configuration for server owners. Boolean settings use `0` for disabled and `1` for enabled.
+
+> [!IMPORTANT]
+> Back up your working configuration before editing it. Keep `version` unchanged, validate the JSON after every edit, and restart the server to load the new values.
+
+## Complete example
 
 ```json
 {
@@ -55,22 +62,25 @@
 }
 ```
 
-> [!NOTE]
-> You don't need to add every single Vehicle Classname into the arrays. It's enough to add the Base class of a Vehicle (if known).
+## General settings
 
+| Setting | Type | Default | Description |
+| --- | --- | ---: | --- |
+| `version` | Number | `1.0` | Configuration-version check. Do not change it. |
+| `RequireCarJackWheelChange` | Boolean | `1` | Requires the hydraulic car jack before tires can be removed or changed. |
+| `PlayerInCarCanBeTargetedByAI` | Boolean | `1` | Allows infected and animals to hit an occupant when that occupant's door is open or missing. |
+| `EnableSlidingForNonOffroadCars` | Boolean | `1` | Allows non-off-road vehicles to briefly lose traction on off-road surfaces when rain intensity reaches at least 50%. |
+| `EnableAnimalDamageOnContact` | Boolean | `1` | Applies vehicle damage after collisions with animals. Large animals, including bears and cows, can cause serious damage. |
+| `EnableInfectedDamageOnContact` | Boolean | `1` | Applies vehicle damage after collisions with infected. |
+| `WheelDamageRoad` | Float | `0.002` | Base wheel-wear value for paved roads. Actual wear also depends on speed and other factors. |
+| `WheelDamageOffroad` | Float | `0.004` | Base wheel-wear value for off-road surfaces. Actual wear also depends on speed and other factors. |
 
-# JSON explanations:
+## Vehicle lists
 
-| Entry Name | Explanation |
+| List | Purpose |
 | --- | --- |
-| version | json file version check. Do not change. |
-| RequireCarJackWheelChange | 1, bool; 0 = false; 1 = true. Enable/Disable the requirement of the Car Jack to change out Tires. |
-| PlayerInCarCanBeTargetedByAI | 1, bool; 0 = false; 1 = true. If enabled, Infected or Animals can hit players if their respective door is opened or missing. For example a Driver can only be hit, if the Driver Door is missing or opened. |
-| EnableSlidingForNonOffroadCars | 1, bool; 0 = false; 1 = true. If enabled, Vehicles which are **not** inside the _VehiclesOffroad:: VehicleList_ will slightly slide sometimes when it's raining ingame while driving offroad. |
-| EnableAnimalDamageOnContact | 1, bool; 0 = false; 1 = true. If enabled, Vehicles will receive damage when a player overruns Animals. Bears and Cows can damage a Vehicle seriously. |
-| EnableInfectedDamageOnContact | 1, bool; 0 = false; 1 = true. If enabled, Vehicles will receive damage when a player overruns Infected. |
-| WheelDamageRoad | 0.002, float; How much percentage of the Wheel Health should get applied when driving on Paved roads. Info: This is not the actual consistent damage a wheel will receive. The actual damage applied will vary off of this value as it will depend on how fast a Vehicle will drive and other factors. |
-| WheelDamageOffroad | 0.004, float; How much percentage of the Wheel Health should get applied when driving on offroad surfaces. Info: This is not the actual consistent damage a wheel will receive. The actual damage applied will vary off of this value as it will depend on how fast a Vehicle will drive and other factors. |
-| VehiclesOffroad:: VehicleList | array; Vehicle types which are considered as Offroad Vehicles. Humvee, ADA or Landrovers for example. Non-Offroad Vehicles will randomly loose traction when driving offroad while its rain intensity is atleat 50% or more. |
-| WheelException:: VehicleList | array; Should Wheels fall off if Vehicle is not in this array + not secured by a Lug Wrench? (For boats, helicopters, bikes etc) |
-| HeatingException:: VehicleList | array; Should Interior Player Heating be allowed if Vehicle is not in this array? (For ATV's, Boats, or any kind of Vehicles with no doors or open Cabins) |
+| `VehiclesOffroad.VehicleList` | Classes treated as off-road vehicles. These vehicles are excluded from the wet off-road sliding behavior. |
+| `WheelException.VehicleList` | Classes excluded from normal wheel fall-off handling. Use this for boats, helicopters, bicycles, and other vehicles that need special handling. |
+| `HeatingException.VehicleList` | Classes excluded from interior player heating, such as open-cabin vehicles, ATVs, boats, and bicycles. |
+
+You normally only need to add a vehicle's base class to a list. Derived vehicle classes inherit the behavior when the base class is known.
