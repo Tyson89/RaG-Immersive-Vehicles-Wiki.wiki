@@ -15,7 +15,7 @@ RaG Core is a hard dependency. Load `RaG_Core` before `RaG_Immersive_Vehicles` o
 ## Server and modding guides
 
 - [Server setup and class names](Server-Setup-and-Class-Names) - dependency, economy entries, load order, and troubleshooting.
-- [Server configuration](JSON-File-and-explanation) - the live version 1 JSON schema and every setting.
+- [Server configuration](JSON-File-and-explanation) - the live version 2 JSON schema and every setting.
 - [Vehicle-modding guide](Modding) - requirements for third-party vehicle compatibility.
 - [RaG Core configuration](https://github.com/Tyson89/RaG_Core_Wiki/wiki/Server-Configuration) - shared configuration and logging.
 - [Showcase video](https://www.youtube.com/watch?v=CEXnwykb5_4)
@@ -28,7 +28,7 @@ RaG Core is a hard dependency. Load `RaG_Core` before `RaG_Immersive_Vehicles` o
 - Unlocked wheels can detach from a moving vehicle unless its class is in `WheelException`.
 - The hydraulic car jack or farm jack can be required before wheel removal.
 - Non-off-road vehicles can receive random traction impulses on wet, diggable surfaces.
-- Vehicle impacts with infected and animals can damage the contacted vehicle zone.
+- Vehicle impacts with infected and animals can damage the contacted vehicle zone; classes in `AnimalCollisionDamageExceptions` are ignored.
 - A badly damaged engine on a moving, non-exempt vehicle can stall during the 100-second maintenance update.
 - Drivers and front passengers can control heating; open doors, ruined windows, and exposed trunks/hatches prevent heat comfort.
 - Powered interior lights follow open attached doors.
