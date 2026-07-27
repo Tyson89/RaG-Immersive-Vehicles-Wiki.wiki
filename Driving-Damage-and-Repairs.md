@@ -16,6 +16,8 @@ The check runs while processing each installed wheel every two seconds. `Offroad
 
 Contact damage is applied to the vehicle when speed is at least 6 km/h and the corresponding setting is enabled.
 
+Animals matching a config.cpp class in `AnimalCollisionDamageExceptions` are ignored before vanilla or custom vehicle contact damage is queued. Matching uses `IsKindOf`, so listed base classes also cover derived variants. Results are cached per concrete animal classname after the first check.
+
 Damage severity combines:
 
 - 70% normalized vehicle speed between 6 and 46 km/h;
